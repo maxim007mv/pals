@@ -31,6 +31,9 @@ replay_pid*
 # Secrets
 .env
 
+# Internal specs (not for public repo)
+HR-System-FX-frontend-spec.md
+
 # Maven / build output
 target/
 node_modules/
