@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Редактирование — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header id="topbar"></header>
+<main class="container">
+  <div class="page-head">
+    <h1 id="pageTitle">Новая вакансия</h1>
+    <div class="toolbar">
+      <a id="cancelLink" href="vacancies.html" class="secondary">Отмена</a>
+      <button type="button" class="primary" id="saveBtn" disabled>Сохранить</button>
+    </div>
+  </div>
+
+  <div id="conflictBanner" class="bulk-panel hidden">
+    <strong>Конфликт версий</strong>
+    <span>Запись изменил другой пользователь.</span>
+    <button type="button" class="primary" id="conflictReload">Обновить и перечитать</button>
+  </div>
+
+  <div class="card">
+    <form id="vacancyForm" class="form-grid" novalidate>
+      <div class="span-2 field">
+        <label for="vTitle">Название</label>
+        <input id="vTitle" required minlength="3" maxlength="150"/>
+      </div>
+      <div class="field">
+        <label for="vEmployer">Работодатель</label>
+        <select id="vEmployer" required></select>
+        <div id="employerDisabledHint" class="field-hint hidden"></div>
+      </div>
+      <div class="field">
+        <label for="vStatus">Статус</label>
+        <select id="vStatus">
+          <option value="DRAFT">Черновик</option>
+          <option value="OPEN">Открыта</option>
+          <option value="PAUSED">Пауза</option>
+          <option value="CLOSED">Закрыта</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vSalaryMin">Зарплата от</label>
+        <input id="vSalaryMin" type="number" min="0" step="0.01"/>
+      </div>
+      <div class="field">
+        <label for="vSalaryMax">Зарплата до</label>
+        <input id="vSalaryMax" type="number" min="0" step="0.01"/>
+      </div>
+      <div class="field">
+        <label for="vRemote">Формат</label>
+        <select id="vRemote"><option value="false">Офис</option><option value="true">Удалённо</option></select>
+      </div>
+      <div class="span-3 field">
+        <label for="vDescription">Описание</label>
+        <textarea id="vDescription" rows="4" maxlength="10000"></textarea>
+      </div>
+      <div class="span-3 field">
+        <label>Теги</label>
+        <div id="tagEditor"></div>
+      </div>
+    </form>
+    <div id="formError" class="error"></div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/edit.js"></script>
+</body>
+</html>

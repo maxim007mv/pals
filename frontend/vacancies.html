@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Вакансии — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header id="topbar"></header>
+<main class="container">
+  <div class="page-head">
+    <h1>Вакансии</h1>
+    <div class="toolbar">
+      <a class="primary editor-only hidden" href="edit.html">Создать</a>
+      <button type="button" class="editor-only hidden" id="editSelectedBtn" disabled>Изменить</button>
+      <button type="button" class="editor-only hidden" id="archiveSelectedBtn" disabled>Архив</button>
+      <button type="button" class="editor-only hidden" id="restoreSelectedBtn" disabled>Восстановить</button>
+      <button type="button" id="exportBtn">Экспорт CSV</button>
+      <label class="file editor-only hidden">Импорт CSV <input id="importFile" type="file" accept=".csv,text/csv"/></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <div><label for="fQ">Поиск</label><input id="fQ" placeholder="Название, код, описание"/></div>
+      <div><label for="fEmployer">Работодатель</label><select id="fEmployer"><option value="">Все</option></select></div>
+      <div><label for="fStatus">Статус</label>
+        <select id="fStatus">
+          <option value="">Все</option>
+          <option value="DRAFT">Черновик</option>
+          <option value="OPEN">Открыта</option>
+          <option value="PAUSED">Пауза</option>
+          <option value="CLOSED">Закрыта</option>
+        </select>
+      </div>
+      <div><label for="fRemote">Удалёнка</label>
+        <select id="fRemote"><option value="">Все</option><option value="true">Да</option><option value="false">Нет</option></select>
+      </div>
+      <div><label for="fPriority">Приоритет</label>
+        <select id="fPriority"><option value="">Все</option><option value="HIGH">Высокий</option><option value="MEDIUM">Средний</option><option value="LOW">Низкий</option></select>
+      </div>
+      <div><label for="fTag">Тег</label><input id="fTag" placeholder="java"/></div>
+      <div><label for="fArchived">Архив</label>
+        <select id="fArchived"><option value="false">Активные</option><option value="true">Архивные</option><option value="">Все</option></select>
+      </div>
+      <div><label for="fSalaryFrom">Зарплата от</label><input id="fSalaryFrom" type="number" min="0" step="1"/></div>
+      <div><label for="fSalaryTo">Зарплата до</label><input id="fSalaryTo" type="number" min="0" step="1"/></div>
+      <div class="filter-actions">
+        <button type="button" id="searchBtn" class="primary">Найти</button>
+        <button type="button" id="resetBtn" class="secondary">Сброс</button>
+      </div>
+    </div>
+
+    <div class="bulk-panel editor-only hidden" id="bulkPanel">
+      <strong>Массовые операции</strong>
+      <button type="button" id="bulkArchive">Архивировать</button>
+      <button type="button" id="bulkRestore">Восстановить</button>
+      <select id="bulkStatus">
+        <option value="">Статус…</option>
+        <option value="DRAFT">Черновик</option>
+        <option value="OPEN">Открыта</option>
+        <option value="PAUSED">Пауза</option>
+        <option value="CLOSED">Закрыта</option>
+      </select>
+      <button type="button" id="bulkStatusBtn">Сменить статус</button>
+      <input id="bulkTag" class="w-120" placeholder="тег" maxlength="50"/>
+      <button type="button" id="bulkAddTag">Добавить тег</button>
+      <button type="button" id="bulkRemoveTag">Удалить тег</button>
+      <span class="muted" id="selectedCount">Выбрано: 0</span>
+      <button type="button" id="clearSelectionBtn" class="secondary hidden">Снять выбор</button>
+    </div>
+    <div id="bulkFailures" class="import-preview hidden" role="alert"></div>
+
+    <div id="vacancyMeta" class="muted"></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="col-select editor-only hidden"><input type="checkbox" id="selectAll" title="Выбрать все на странице"/></th>
+            <th>Код</th>
+            <th class="sortable" data-sort="title">Название <span class="sort-mark"></span></th>
+            <th>Работодатель</th>
+            <th>Статус</th>
+            <th class="num sortable" data-sort="salaryMax">Вилка <span class="sort-mark"></span></th>
+            <th>Теги</th>
+            <th>Удалёнка</th>
+            <th>Приоритет</th>
+            <th class="sortable is-active" data-sort="createdAt" aria-sort="descending">Создано <span class="sort-mark">↓</span></th>
+          </tr>
+        </thead>
+        <tbody id="vacancyRows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button type="button" id="prevPage">Назад</button>
+      <span id="pageLabel" class="muted"></span>
+      <button type="button" id="nextPage">Дальше</button>
+      <label class="muted" for="pageSize">На странице</label>
+      <select id="pageSize"><option>10</option><option selected>20</option><option>50</option><option>100</option></select>
+      <button type="button" id="retryListBtn" class="secondary">Повторить</button>
+    </div>
+    <div id="listError" class="error"></div>
+  </div>
+</main>
+
+<div id="importModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+  <div class="modal">
+    <h2 id="importTitle">Импорт CSV</h2>
+    <div class="field">
+      <label for="importMode">Режим</label>
+      <select id="importMode">
+        <option value="CREATE_ONLY">Только новые</option>
+        <option value="UPSERT_BY_CODE">Обновление по code</option>
+      </select>
+    </div>
+    <div id="importSummary" class="muted"></div>
+    <h3>Предпросмотр</h3>
+    <div id="importIssues" class="import-preview"></div>
+    <h3>Результат применения</h3>
+    <div id="importApplyIssues" class="import-preview"></div>
+    <div class="toolbar">
+      <button type="button" class="primary" id="importApplyBtn" disabled>Применить</button>
+      <button type="button" id="importCancelBtn">Отмена</button>
+    </div>
+    <div id="importError" class="error"></div>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/vacancies.js"></script>
+</body>
+</html>

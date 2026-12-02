@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Аудит — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header id="topbar"></header>
+<main class="container">
+  <div class="page-head">
+    <h1>Журнал аудита</h1>
+  </div>
+  <div class="card">
+    <div class="toolbar">
+      <input id="auditQ" class="w-280" placeholder="Событие, email, описание"/>
+      <button type="button" id="auditSearchBtn" class="primary">Найти</button>
+      <select id="auditSort" aria-label="Сортировка">
+        <option value="createdAt,desc">Сначала новые</option>
+        <option value="createdAt,asc">Сначала старые</option>
+        <option value="eventType,asc">По событию</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Пользователь</th>
+            <th>Событие</th>
+            <th>Сущность</th>
+            <th>Описание</th>
+          </tr>
+        </thead>
+        <tbody id="auditRows"></tbody>
+      </table>
+    </div>
+    <div class="pager">
+      <button type="button" id="prevPage">Назад</button>
+      <span id="pageLabel" class="muted"></span>
+      <button type="button" id="nextPage">Дальше</button>
+      <label class="muted" for="pageSize">На странице</label>
+      <select id="pageSize"><option selected>20</option><option>50</option><option>100</option></select>
+    </div>
+    <div id="auditError" class="error"></div>
+  </div>
+</main>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/admin-audit.js"></script>
+</body>
+</html>

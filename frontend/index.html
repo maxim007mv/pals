@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Вход — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<section id="view-login" class="login-screen">
+  <header class="login-top">
+    <div class="brand brand-hero"><span class="mark" aria-hidden="true"></span>найм</div>
+  </header>
+  <p class="login-rail" aria-hidden="true">найм · hr</p>
+
+  <div class="login-hero">
+    <p class="hero-kicker">вакансии</p>
+    <h1 class="hero-display">стол найма</h1>
+    <p class="lede">Коды, вилки и приоритет найма в одном списке</p>
+    <article class="dossier">
+      <div class="dossier-top">
+        <span class="code">VAC-2026-0001</span>
+        <span class="stamp high">HIGH</span>
+      </div>
+      <h2>Java Backend Developer</h2>
+      <div class="muted">Яндекс · удалённо</div>
+      <div class="mono salary">220 000 – 320 000</div>
+    </article>
+  </div>
+
+  <div class="auth-pane content-in">
+    <div class="auth-card" id="loginCard">
+      <h1>Вход</h1>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" required autocomplete="username" placeholder="admin@example.org"/>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Пароль</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password"/>
+        </div>
+        <button type="submit">Войти</button>
+        <div id="loginError" class="error" role="alert"></div>
+      </form>
+    </div>
+
+    <div class="auth-card hidden" id="passwordCard">
+      <h1>Смена пароля</h1>
+      <p class="muted auth-note">Временный пароль нужно заменить перед работой</p>
+      <form id="passwordForm">
+        <div class="field">
+          <label for="currentPassword">Текущий пароль</label>
+          <input id="currentPassword" type="password" required autocomplete="current-password"/>
+        </div>
+        <div class="field">
+          <label for="newPassword">Новый пароль</label>
+          <input id="newPassword" type="password" required minlength="8" autocomplete="new-password"/>
+        </div>
+        <div class="field">
+          <label for="confirmPassword">Подтверждение</label>
+          <input id="confirmPassword" type="password" required minlength="8" autocomplete="new-password"/>
+        </div>
+        <button type="submit">Сохранить и продолжить</button>
+        <div id="passwordError" class="error" role="alert"></div>
+      </form>
+    </div>
+  </div>
+
+  <p class="login-footer muted">найм.hr</p>
+</section>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/index.js"></script>
+</body>
+</html>

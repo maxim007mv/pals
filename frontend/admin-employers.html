@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Работодатели — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header id="topbar"></header>
+<main class="container">
+  <div class="page-head">
+    <h1>Работодатели</h1>
+    <button type="button" class="primary" id="createEmployerBtn">Создать</button>
+  </div>
+
+  <div class="card">
+    <div class="toolbar">
+      <input id="empQ" class="w-280" placeholder="Поиск по названию или коду"/>
+      <select id="empEnabled">
+        <option value="">Все</option>
+        <option value="true">Активные</option>
+        <option value="false">Отключённые</option>
+      </select>
+      <button type="button" id="empSearchBtn" class="primary">Найти</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Название</th>
+            <th>Код</th>
+            <th>Отрасль</th>
+            <th>Сайт</th>
+            <th>Активен</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="employerRows"></tbody>
+      </table>
+    </div>
+    <div id="employersError" class="error"></div>
+  </div>
+</main>
+
+<div id="employerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="empFormTitle">
+  <div class="modal">
+    <h2 id="empFormTitle">Работодатель</h2>
+    <form id="employerForm">
+      <input type="hidden" id="empUuid"/>
+      <div class="field">
+        <label for="empName">Название</label>
+        <input id="empName" required minlength="2" maxlength="150"/>
+      </div>
+      <div class="field">
+        <label for="empCode">Код</label>
+        <input id="empCode" maxlength="50" placeholder="Необязательно"/>
+      </div>
+      <div class="field">
+        <label for="empIndustry">Отрасль</label>
+        <input id="empIndustry" maxlength="100"/>
+      </div>
+      <div class="field">
+        <label for="empWebsite">Сайт</label>
+        <input id="empWebsite" maxlength="255" placeholder="https://…"/>
+      </div>
+      <label class="check"><input id="empEnabledFlag" type="checkbox" checked/> Активен</label>
+      <div class="toolbar">
+        <button type="submit" class="primary">Сохранить</button>
+        <button type="button" id="empFormCancel">Отмена</button>
+      </div>
+      <div id="empFormError" class="error"></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/admin-employers.js"></script>
+</body>
+</html>

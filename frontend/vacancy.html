@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Карточка вакансии — Найм</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header id="topbar"></header>
+<main class="container">
+  <div class="page-head">
+    <h1 id="pageTitle">Вакансия</h1>
+    <div class="toolbar">
+      <a id="backLink" href="vacancies.html" class="secondary">К списку</a>
+      <a id="editLink" class="primary editor-only hidden" href="#">Изменить</a>
+      <button type="button" class="editor-only hidden" id="archiveBtn">В архив</button>
+      <button type="button" class="editor-only hidden" id="restoreBtn">Восстановить</button>
+      <button type="button" class="danger admin-only hidden" id="permanentBtn">Удалить навсегда</button>
+      <button type="button" class="secondary" id="reloadBtn">Обновить</button>
+    </div>
+  </div>
+
+  <div id="notFound" class="card hidden">
+    <p>Вакансия не найдена.</p>
+    <a href="vacancies.html" class="primary">К списку</a>
+  </div>
+
+  <div id="vacancyContent">
+    <div id="conflictBanner" class="bulk-panel hidden">
+      <strong>Конфликт версий</strong>
+      <span>Запись изменил другой пользователь.</span>
+      <button type="button" class="primary" id="conflictReload">Обновить и перечитать</button>
+    </div>
+
+    <div class="card">
+      <div class="detail-grid" id="details"></div>
+      <div id="tags"></div>
+      <div id="cardError" class="error"></div>
+    </div>
+
+    <div class="card">
+      <div class="page-head page-head--tight">
+        <h2>Заметки</h2>
+        <button type="button" class="secondary" id="reloadNotesBtn">Повторить загрузку</button>
+      </div>
+      <div id="notesList"></div>
+      <div id="notesError" class="error"></div>
+      <form id="noteForm" class="toolbar toolbar-grow editor-only hidden">
+        <input id="noteContent" placeholder="Заметка рекрутера" maxlength="4000" required/>
+        <label class="check"><input id="notePinned" type="checkbox"/> Закрепить</label>
+        <button type="submit" class="primary">Добавить</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="noteEditModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="noteEditTitle">
+  <div class="modal">
+    <h2 id="noteEditTitle">Изменить заметку</h2>
+    <form id="noteEditForm">
+      <input type="hidden" id="noteEditUuid"/>
+      <input type="hidden" id="noteEditVersion"/>
+      <div class="field">
+        <label for="noteEditContent">Текст</label>
+        <textarea id="noteEditContent" rows="5" maxlength="4000" required></textarea>
+      </div>
+      <label class="check"><input id="noteEditPinned" type="checkbox"/> Закрепить</label>
+      <div class="toolbar">
+        <button type="submit" class="primary">Сохранить</button>
+        <button type="button" id="noteEditCancel">Отмена</button>
+      </div>
+      <div id="noteEditError" class="error"></div>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/pages/vacancy.js"></script>
+</body>
+</html>
